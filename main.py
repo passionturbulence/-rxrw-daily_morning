@@ -103,10 +103,10 @@ def get_weather(city_name):
         feels_like = now.get("feelsLike", temperature)
         tips = indices[0].get("text", "") if indices else ""
         if not tips:
-            tips = f"体感温度 {feels_like}℃，记得根据天气增减衣物"
+            tips = f"体感{feels_like}℃，记得适时增减衣物"
         tips = tips.strip()
-        if len(tips) > 60:
-            tips = tips[:59] + "…"
+        if len(tips) > 20:
+            tips = f"体感{feels_like}℃，记得适时增减衣物"
 
         return weather, temperature, date_text, tips
     except (requests.RequestException, KeyError, TypeError, ValueError) as exc:
@@ -137,6 +137,9 @@ def get_words():
     words = payload.get("result", {}).get("content", "").strip()
     if not words:
         raise ValueError("天行情话接口返回了空内容")
+    if len(words) > 20:
+        first_clause = words.split("，", 1)[0].split("。", 1)[0].strip()
+        words = first_clause + "。" if 0 < len(first_clause) <= 19 else "愿你每天都开心，我会一直陪着你。"
     return words
 
 
