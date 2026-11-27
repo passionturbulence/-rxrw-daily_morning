@@ -139,8 +139,8 @@ def get_words():
         raise ValueError("天行情话接口返回了空内容")
     if len(words) > 20:
         first_clause = words.split("，", 1)[0].split("。", 1)[0].strip()
-        words = first_clause + "。" if 0 < len(first_clause) <= 19 else "愿你每天都开心，我会一直陪着你。"
-    return words
+        words = first_clause if 0 < len(first_clause) <= 20 else "愿你每天都开心，我会一直陪着你"
+    return words.rstrip("。！？!?；;，, ")
 
 
 def main():
